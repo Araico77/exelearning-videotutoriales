@@ -1,0 +1,52 @@
+{
+  "origen": "https://exelearning.net/",
+  "fecha_extraccion": "2026-12-30",
+  "aplicacion_version": "eXeLearning 4.0.6 (INTEF)",
+  "colores": {
+    "principal": "#459fa9",
+    "principal_variable": "--ast-global-color-7",
+    "secundario": "#22323d",
+    "secundario_variable": "--ast-global-color-3",
+    "acento": "#fc943b",
+    "acento_variable": "--ast-global-color-0",
+    "acento_alt": "#26ddc7",
+    "acento_alt_variable": "--ast-global-color-1",
+    "fondo": "#ecf0f2",
+    "fondo_variable": "--ast-global-color-4",
+    "fondo_claro": "#ffffff",
+    "fondo_claro_variable": "--ast-global-color-5",
+    "texto": "#373737",
+    "texto_variable": "--ast-global-color-6",
+    "texto_oscuro": "#000000",
+    "texto_oscuro_variable": "--ast-global-color-2",
+    "borde": "#dddddd",
+    "borde_variable": "--ast-border-color"
+  },
+  "tipografia": {
+    "cuerpo": "Open Sans",
+    "titulos": "Poppins",
+    "pesos": {
+      "Open Sans": "400",
+      "Poppins": "600"
+    },
+    "fuente_google": "https://fonts.googleapis.com/css?family=Open+Sans:400|Poppins:600&display=fallback"
+  },
+  "logotipos": {
+    "horizontal": {
+      "archivo": "assets/logo_exe.png",
+      "url_origen": "https://exelearning.net/wp-content/uploads/2025/09/logo_exe-1-230x55.png"
+    },
+    "completo": {
+      "archivo": "assets/logo_exe_completo.png",
+      "url_origen": "https://exelearning.net/wp-content/uploads/2025/09/Logoexe_completo_verde_negro-1024x926.png"
+    },
+    "favicon_url": "https://exelearning.net/wp-content/uploads/2025/10/cropped-exelearning-2-32x32.png"
+  },
+  "contraste_aa": {
+    "texto_sobre_fondo_claro": "11.9:1 (#373737 sobre #ffffff) - Cumple AAA",
+    "texto_sobre_fondo": "10.3:1 (#373737 sobre #ecf0f2) - Cumple AAA",
+    "blanco_sobre_secundario": "13.3:1 (#ffffff sobre #22323d) - Cumple AAA",
+    "nota_acento": "#fc943b y #26ddc7 se usan como acentos, bordes, halo del cursor y detalles gráficos; no como fondo de texto blanco."
+  },
+  "licencia_nota": "Material no oficial basado en eXeLearning. Logotipo y marca pertenecen al proyecto eXeLearning / INTEF."
+}
