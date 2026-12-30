@@ -649,13 +649,88 @@
   bindTrackCanvas(1, canvasP1);
   bindTrackCanvas(2, canvasP2);
 
-  // Enlazar botones y controles
-  document.getElementById('input-p1').addEventListener('change', (e) => {
-    if (e.target.files[0]) loadAudioFile(1, e.target.files[0]);
+  // Enlazar botones y controles de carga (clic fiable + arrastrar y soltar)
+  const elInputP1 = document.getElementById('input-p1');
+  const elInputP2 = document.getElementById('input-p2');
+  const elInputProj = document.getElementById('input-proj');
+
+  document.getElementById('btn-upload-p1').addEventListener('click', () => elInputP1.click());
+  document.getElementById('btn-hdr-p1').addEventListener('click', () => elInputP1.click());
+  document.getElementById('btn-upload-p2').addEventListener('click', () => elInputP2.click());
+  document.getElementById('btn-hdr-p2').addEventListener('click', () => elInputP2.click());
+  document.getElementById('btn-upload-video').addEventListener('click', () => elInputVideo.click());
+  document.getElementById('btn-load-proj').addEventListener('click', () => elInputProj.click());
+
+  function bindDropZone(elId, trackId) {
+    const dz = document.getElementById(elId);
+    if (!dz) return;
+    ['dragenter', 'dragover'].forEach((ev) => {
+      dz.addEventListener(ev, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dz.classList.add('is-dragover');
+      });
+    });
+    ['dragleave', 'drop'].forEach((ev) => {
+      dz.addEventListener(ev, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dz.classList.remove('is-dragover');
+      });
+    });
+    dz.addEventListener('drop', (e) => {
+      const files = Array.from(e.dataTransfer.files || []);
+      if (files.length === 0) return;
+      files.forEach((f) => loadAudioFile(trackId, f));
+    });
+  }
+  bindDropZone('drop-p1', 1);
+  bindDropZone('drop-p2', 2);
+
+  document.getElementById('btn-load-demo-audio').addEventListener('click', async () => {
+    try {
+      setStatus('Extrayendo audio de videos/01_prueba_inicial.mp4 en la Pista 1...');
+      const resp = await fetch('videos/01_prueba_inicial.mp4');
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const ab = await resp.arrayBuffer();
+      const ctx = ensureCtx();
+      const buffer = await ctx.decodeAudioData(ab);
+      const sourceId = state.nextSourceId++;
+      const buckets = Math.min(8000, Math.max(600, Math.ceil(buffer.duration * 60)));
+      state.sources[sourceId] = {
+        name: '01_prueba_inicial (vídeo 01)',
+        buffer,
+        peaks: computePeaks(buffer, buckets)
+      };
+      pushHistory();
+      const clip = {
+        id: state.nextClipId++,
+        sourceId,
+        name: '01_prueba_inicial (narración)',
+        start: 0,
+        offset: 0,
+        duration: Number(buffer.duration.toFixed(3)),
+        gainDb: 0,
+        fadeIn: 0.02,
+        fadeOut: 0.02
+      };
+      state.tracks[1].clips.push(clip);
+      state.selectedClipId = clip.id;
+      updateInspector();
+      updateButtons();
+      renderAll();
+      setStatus(`Audio del vídeo 01 cargado en la Pista 1 (${fmtTime(buffer.duration)}).`);
+    } catch (err) {
+      setStatus(`No se pudo cargar automáticamente el audio del vídeo 01: ${err.message}. Súbelo manualmente con "Subir Pista 1".`);
+    }
+  });
+
+  elInputP1.addEventListener('change', (e) => {
+    Array.from(e.target.files || []).forEach((f) => loadAudioFile(1, f));
     e.target.value = '';
   });
-  document.getElementById('input-p2').addEventListener('change', (e) => {
-    if (e.target.files[0]) loadAudioFile(2, e.target.files[0]);
+  elInputP2.addEventListener('change', (e) => {
+    Array.from(e.target.files || []).forEach((f) => loadAudioFile(2, f));
     e.target.value = '';
   });
   elInputVideo.addEventListener('change', (e) => {
