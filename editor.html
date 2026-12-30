@@ -30,6 +30,30 @@
   </header>
 
   <main id="editor-principal" class="editor-main">
+    <!-- Zona rápida de carga / arrastrar y soltar audios -->
+    <section class="upload-panel" aria-label="Subir pistas de audio">
+      <div id="drop-p1" class="drop-zone">
+        <div>
+          <strong>Pista 1 · Narración (obligatoria)</strong>
+          <span>Arrastra aquí tu MP3/WAV/FLAC/M4A o pulsa el botón</span>
+        </div>
+        <button id="btn-upload-p1" class="btn btn-accent" type="button">Subir Pista 1</button>
+      </div>
+      <div id="drop-p2" class="drop-zone dz-p2">
+        <div>
+          <strong>Pista 2 · Música de fondo (opcional)</strong>
+          <span>Arrastra aquí tu música o pulsa el botón para añadirla</span>
+        </div>
+        <button id="btn-upload-p2" class="btn btn-primary" type="button">Subir Pista 2</button>
+      </div>
+    </section>
+
+    <!-- Inputs de archivo reales (activados por botones visibles) -->
+    <input id="input-p1" class="sr-file-input" type="file" accept=".mp3,.wav,.m4a,.ogg,.flac,.aac,.webm,audio/*">
+    <input id="input-p2" class="sr-file-input" type="file" accept=".mp3,.wav,.m4a,.ogg,.flac,.aac,.webm,audio/*">
+    <input id="input-video" class="sr-file-input" type="file" accept=".mp4,.webm,.mov,video/*">
+    <input id="input-proj" class="sr-file-input" type="file" accept=".json,application/json">
+
     <!-- Barra de transporte y edición -->
     <div class="editor-toolbar" role="toolbar" aria-label="Controles de reproducción y edición">
       <div class="tool-group">
@@ -62,7 +86,8 @@
         <p style="margin:0 0 0.45rem;font-weight:700;color:#22323d;">Sincronización con vídeo (opcional)</p>
         <p style="margin:0 0 0.55rem;font-size:0.88rem;">El vídeo permanece en silencio para que escuches en vivo tus ediciones sobre la Pista 1 y la Pista 2. Puedes cargar otro MP4 si lo deseas.</p>
         <div class="tool-group">
-          <label class="btn file-label">Cargar otro MP4<input id="input-video" type="file" accept="video/*"></label>
+          <button id="btn-upload-video" class="btn" type="button">Cargar otro MP4</button>
+          <button id="btn-load-demo-audio" class="btn btn-accent" type="button">Cargar audio del vídeo 01</button>
           <label style="font-size:0.85rem;display:inline-flex;align-items:center;gap:0.35rem;cursor:pointer;">
             <input id="chk-sync-video" type="checkbox" checked> Sincronizar vídeo con el cabezal
           </label>
@@ -87,7 +112,7 @@
         <div class="track-header">
           <h2 class="track-title"><span class="track-dot dot-p1"></span>Pista 1 · Narración</h2>
           <div class="track-controls">
-            <label class="btn file-label">Cargar audio<input id="input-p1" type="file" accept="audio/*"></label>
+            <button id="btn-hdr-p1" class="btn" type="button">Cargar audio</button>
             <button id="mute-p1" class="btn" type="button" aria-pressed="false">Silenciar</button>
             <button id="solo-p1" class="btn" type="button" aria-pressed="false">Solo</button>
           </div>
@@ -107,7 +132,7 @@
         <div class="track-header">
           <h2 class="track-title"><span class="track-dot dot-p2"></span>Pista 2 · Música</h2>
           <div class="track-controls">
-            <label class="btn file-label">Cargar música<input id="input-p2" type="file" accept="audio/*"></label>
+            <button id="btn-hdr-p2" class="btn" type="button">Cargar música</button>
             <button id="mute-p2" class="btn" type="button" aria-pressed="false">Silenciar</button>
             <button id="solo-p2" class="btn" type="button" aria-pressed="false">Solo</button>
           </div>
@@ -171,7 +196,7 @@
         </div>
         <div class="tool-group" style="margin-top:0.6rem;">
           <button id="btn-save-proj" class="btn" type="button">Guardar proyecto (.json)</button>
-          <label class="btn file-label">Cargar proyecto (.json)<input id="input-proj" type="file" accept=".json,application/json"></label>
+          <button id="btn-load-proj" class="btn" type="button">Cargar proyecto (.json)</button>
         </div>
       </section>
     </div>
