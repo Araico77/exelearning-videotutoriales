@@ -1,0 +1,13 @@
+# Archivos de entrada/originales y temporales (no se suben a GitHub)
+entrada/
+tmp/
+*.wav
+*.bak
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Pistas de voz aisladas (PUBLICAR_AUDIOS = no)
+audios/
+videos/*_voz.flac
