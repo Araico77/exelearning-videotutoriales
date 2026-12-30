@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generador de vídeo desde audio · eXeLearning 4</title>
+  <meta name="description" content="Analiza tu narración (Pista 1), detecta las ventanas e iDevices mencionados de eXeLearning 4.0.6, sincroniza ratón, resaltados y zoom sobre capturas reales y genera un vídeo descargable.">
+  <link rel="icon" href="assets/logo_exe.png" type="image/png">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/editor.css">
+  <link rel="stylesheet" href="assets/generador.css">
+</head>
+<body>
+  <a class="skip-link" href="#generador-principal">Saltar al generador</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-logo-wrap">
+          <img src="assets/logo_exe.png" alt="Logotipo de eXeLearning">
+        </span>
+        <div>
+          <h1 class="site-title">Generador de vídeo desde audio</h1>
+          <p class="site-subtitle">Analiza la Pista 1 y sincroniza capturas reales, cursor, zoom y subtítulos</p>
+        </div>
+      </div>
+      <nav class="header-nav" aria-label="Navegación principal" style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+        <a href="index.html">Galería</a>
+        <a href="editor.html">Editor multipista</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="generador-principal" class="gen-main">
+    <!-- Carga de pistas -->
+    <section class="upload-panel" aria-label="Subir pistas de entrada">
+      <div id="g-drop-p1" class="drop-zone">
+        <div>
+          <strong>Pista 1 · Narración (obligatoria)</strong>
+          <span id="g-p1-name">Arrastra aquí tu MP3/WAV/M4A o pulsa el botón</span>
+        </div>
+        <button id="g-btn-p1" class="btn btn-accent" type="button">Subir Pista 1</button>
+      </div>
+      <div id="g-drop-p2" class="drop-zone dz-p2">
+        <div>
+          <strong>Pista 2 · Música de fondo (opcional)</strong>
+          <span id="g-p2-name">Se adapta automáticamente a la Pista 1 con ducking</span>
+        </div>
+        <button id="g-btn-p2" class="btn btn-primary" type="button">Subir Pista 2</button>
+      </div>
+    </section>
+
+    <input id="g-input-p1" class="sr-file-input" type="file" accept=".mp3,.wav,.m4a,.ogg,.flac,.aac,.webm,audio/*">
+    <input id="g-input-p2" class="sr-file-input" type="file" accept=".mp3,.wav,.m4a,.ogg,.flac,.aac,.webm,audio/*">
+
+    <div class="gen-grid">
+      <!-- Vista previa y grabación -->
+      <section class="stage-card" aria-label="Vista previa 16:9">
+        <canvas id="stage-canvas" class="stage-canvas" width="1280" height="720"></canvas>
+        <div class="gen-controls">
+          <button id="g-btn-analyze" class="btn btn-accent" type="button" disabled>1. Analizar audio y crear guion</button>
+          <button id="g-btn-preview" class="btn btn-primary" type="button" disabled>2. Previsualizar</button>
+          <button id="g-btn-stop" class="btn" type="button" disabled>Detener</button>
+          <button id="g-btn-export" class="btn btn-primary" type="button" disabled>3. Generar y descargar vídeo (.webm)</button>
+          <button id="g-btn-demo" class="btn" type="button">Cargar ejemplo (vídeo 01)</button>
+        </div>
+        <div class="progress-wrap" aria-label="Progreso de reproducción o grabación">
+          <div id="g-progress" class="progress-fill"></div>
+        </div>
+        <p id="g-status" style="margin:0.55rem 0 0;font-size:0.88rem;color:#22323d;font-weight:600;">
+          Sube la Pista 1 (o pulsa «Cargar ejemplo») para analizarla y generar el guion con ratón, zoom y ventanas reales.
+        </p>
+        <div class="honest-note">
+          <strong>Nota técnica:</strong> por seguridad del navegador, esta web no abre ventanas externas de tu escritorio; trabaja con <strong>capturas 100 % reales de eXeLearning 4.0.6</strong> (del manual oficial), analiza la energía de voz/silencio de tu audio y anima un <strong>cursor grande con halo, clic expansivo, resaltado y zoom suave</strong> antes de grabar el vídeo real en formato <code>.webm</code> (con mezcla Pista 1 + Pista 2 y ducking).
+        </div>
+      </section>
+
+      <!-- Guion / transcripción opcional + ajustes -->
+      <section class="stage-card" aria-label="Guion y opciones de maquetado">
+        <h2 style="margin:0 0 0.5rem;font-family:var(--font-titulos);font-size:1.05rem;color:#22323d;">Guion o transcripción (opcional, mejora la precisión)</h2>
+        <p style="margin:0 0 0.5rem;font-size:0.85rem;">Pega aquí el texto o SRT de la narración. El analizador detectará automáticamente menciones a <strong>Rosco</strong>, <strong>Puzzle</strong>, <strong>Relaciona</strong>, <strong>Crucigrama</strong>, <strong>Cuestionario</strong>, <strong>Texto</strong>, <strong>Proyecto</strong> y <strong>Propiedades</strong>.</p>
+        <textarea id="g-transcript" class="transcript-box" placeholder="Ejemplo:&#10;Tomemos el rosco en infantil y primaria...&#10;Pasa igual con el puzzle...&#10;La actividad de relaciona...&#10;Un crucigrama sirve en lengua y mates..."></textarea>
+
+        <div class="field-grid" style="margin-top:0.85rem;">
+          <div class="field">
+            <label for="g-title">Título del vídeo (entradilla)</label>
+            <input id="g-title" type="text" value="eXeLearning · Tutorial educativo" style="width:100%;padding:0.4rem 0.55rem;border:1px solid #b9c5ca;border-radius:6px;">
+          </div>
+          <div class="field">
+            <label for="g-sub">Subtítulo breve</label>
+            <input id="g-sub" type="text" value="Versión 4.0.6 · Audio original" style="width:100%;padding:0.4rem 0.55rem;border:1px solid #b9c5ca;border-radius:6px;">
+          </div>
+          <div class="field">
+            <label for="g-music-db">Volumen música bajo voz (dB)</label>
+            <input id="g-music-db" type="number" min="-36" max="-12" step="1" value="-24">
+          </div>
+          <div class="field" style="display:flex;align-items:flex-end;gap:0.45rem;">
+            <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;font-size:0.85rem;margin-bottom:0.3rem;">
+              <input id="g-chk-maquetado" type="checkbox" checked> Maquetado completo (entradilla, cierre y subtítulos)
+            </label>
+          </div>
+        </div>
+
+        <div class="gen-controls">
+          <button id="g-btn-json" class="btn" type="button" disabled>Descargar timeline (.json)</button>
+          <button id="g-btn-vtt" class="btn" type="button" disabled>Descargar subtítulos (.vtt)</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Tabla editable del guion técnico -->
+    <section class="stage-card timeline-table-wrap" aria-label="Guion técnico detectado">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;">
+        <h2 style="margin:0;font-family:var(--font-titulos);font-size:1.05rem;color:#22323d;">Guion técnico (editable antes de generar el vídeo)</h2>
+        <button id="g-btn-add-row" class="btn" type="button" disabled>+ Añadir escena</button>
+      </div>
+      <table class="timeline-table" style="margin-top:0.65rem;">
+        <thead>
+          <tr>
+            <th style="width:82px;">Inicio (s)</th>
+            <th style="width:82px;">Fin (s)</th>
+            <th style="width:210px;">Ventana / iDevice real</th>
+            <th>Frase / subtítulo</th>
+            <th style="width:120px;">Foco del ratón</th>
+            <th style="width:65px;">Zoom</th>
+            <th style="width:50px;"></th>
+          </tr>
+        </thead>
+        <tbody id="g-tbody">
+          <tr><td colspan="7" style="text-align:center;color:#5a6a72;padding:1rem;">Aún no se ha analizado ningún audio.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="assets/generador.js"></script>
+</body>
+</html>
