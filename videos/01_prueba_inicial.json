@@ -1,0 +1,174 @@
+﻿{
+    "id":  "01_prueba_inicial",
+    "titulo":  "Un mismo iDevice, muchas etapas",
+    "archivo_video":  "videos/01_prueba_inicial.mp4",
+    "miniatura":  "videos/01_prueba_inicial.jpg",
+    "subtitulos_srt":  "videos/01_prueba_inicial.srt",
+    "subtitulos_vtt":  "videos/01_prueba_inicial.vtt",
+    "voz_aislada_flac":  "videos/01_prueba_inicial_voz.flac",
+    "pista_1_origen":  "ElevenLabs_2026-12-29T17_47_55_Mikel - Adulto (idioma español)_pvc_s50_sim75_v4.mp3",
+    "pista_2_musica":  "ninguna (sin música de fondo)",
+    "version_exelearning":  "4.0.6 (INTEF)",
+    "resolucion":  "1920x1080",
+    "fps":  30,
+    "duracion_total_s":  168.27,
+    "duracion_narracion_s":  160.29,
+    "tamano_bytes":  6193377,
+    "tamano_mb":  5.91,
+    "audio_mediciones":  {
+                             "lufs_original":  -24.27,
+                             "pico_original_dbtp":  -2.59,
+                             "lufs_final":  -16.01,
+                             "pico_final_dbtp":  -0.99,
+                             "lra_final_lu":  4,
+                             "objetivo_lufs":  -16,
+                             "objetivo_pico_dbtp":  -1,
+                             "alteracion_velocidad_tono":  "ninguna (solo ganancia lineal uniforme)"
+                         },
+    "segmentos":  [
+                      {
+                          "id":  "00_entradilla",
+                          "t_inicio":  0,
+                          "t_fin":  4,
+                          "duracion":  4,
+                          "seccion":  "Entradilla",
+                          "titulo":  "eXeLearning · Un mismo iDevice, muchas etapas",
+                          "recurso_real":  "Tarjeta oficial con branding.json"
+                      },
+                      {
+                          "id":  "01_interfaz",
+                          "t_inicio":  4,
+                          "t_fin":  18,
+                          "duracion":  14,
+                          "seccion":  "Un iDevice es un molde",
+                          "titulo":  "Entorno real de eXeLearning 4.0.6",
+                          "recurso_real":  "Manual de eXeLearning (1).elpx :: content/resources/interfaz.png"
+                      },
+                      {
+                          "id":  "02_rosco_1",
+                          "t_inicio":  18,
+                          "t_fin":  28,
+                          "duracion":  10,
+                          "seccion":  "Un mismo iDevice, muchas etapas",
+                          "titulo":  "Rosco",
+                          "recurso_real":  "Manual de eXeLearning (1).elpx :: content/resources/manual406-rosco-inicial.jpg"
+                      },
+                      {
+                          "id":  "03_rosco_2",
+                          "t_inicio":  28,
+                          "t_fin":  40,
+                          "duracion":  12,
+                          "seccion":  "Un mismo iDevice, muchas etapas",
+                          "titulo":  "Rosco · Opciones reales",
+                          "recurso_real":  "Manual de eXeLearning (1).elpx :: content/resources/manual406-rosco-opciones.jpg"
+                      },
+                      {
+                          "id":  "04_puzzle",
+                          "t_inicio":  40,
+                          "t_fin":  47,
+                          "duracion":  7,
+                          "seccion":  "Un mismo iDevice, muchas etapas",
+                          "titulo":  "Puzzle",
+                          "recurso_real":  "Manual de eXeLearning (1).elpx :: content/resources/manual406-puzzle-inicial.jpg"
+                      },
+                      {
+                          "id":  "05_relaciona",
+                          "t_inicio":  47,
+                          "t_fin":  54,
+                          "duracion":  7,
+                          "seccion":  "Un mismo iDevice, muchas etapas",
+                          "titulo":  "Relaciona",
+                          "recurso_real":  "Manual de eXeLearning (1).elpx :: content/resources/manual406-relaciona-inicial.jpg"
+                      },
+                      {
+                          "id":  "06_crucigrama",
+                          "t_inicio":  54,
+                          "t_fin":  62,
+                          "duracion":  8,
+                          "seccion":  "Un mismo iDevice, muchas áreas",
+                          "titulo":  "Crucigrama",
+                          "recurso_real":  "Manual de eXeLearning (1).elpx :: content/resources/manual406-crucigrama-inicial.jpg"
+                      },
+                      {
+                          "id":  "07_cuestion",
+                          "t_inicio":  62,
+                          "t_fin":  68,
+                          "duracion":  6,
+                          "seccion":  "Un mismo iDevice, muchas áreas",
+                          "titulo":  "Cuestionario adaptativo",
+                          "recurso_real":  "Manual de eXeLearning (1).elpx :: content/resources/manual406-adaptativo-inicial.jpg"
+                      },
+                      {
+                          "id":  "08_texto",
+                          "t_inicio":  68,
+                          "t_fin":  74,
+                          "duracion":  6,
+                          "seccion":  "Un mismo iDevice, muchas áreas",
+                          "titulo":  "Texto con imagen",
+                          "recurso_real":  "Manual de eXeLearning (1).elpx :: content/resources/idevice-texto-complejo.png"
+                      },
+                      {
+                          "id":  "09_niveles",
+                          "t_inicio":  74,
+                          "t_fin":  96,
+                          "duracion":  22,
+                          "seccion":  "Un mismo aula, varios niveles",
+                          "titulo":  "Adaptación por niveles",
+                          "recurso_real":  "Manual de eXeLearning (1).elpx :: content/resources/manual406-crucigrama-opciones.jpg"
+                      },
+                      {
+                          "id":  "10_combinar",
+                          "t_inicio":  96,
+                          "t_fin":  104,
+                          "duracion":  8,
+                          "seccion":  "Un mismo aula, varios niveles",
+                          "titulo":  "Combina iDevices en un recurso",
+                          "recurso_real":  "Manual de eXeLearning (1).elpx :: content/resources/interfaz.png"
+                      },
+                      {
+                          "id":  "11_compartir",
+                          "t_inicio":  104,
+                          "t_fin":  118,
+                          "duracion":  14,
+                          "seccion":  "Hazlo tuyo y compártelo",
+                          "titulo":  "Gestor de proyectos (.elpx)",
+                          "recurso_real":  "Manual de eXeLearning (1).elpx :: content/resources/gestor-proyectos.png"
+                      },
+                      {
+                          "id":  "12_editar",
+                          "t_inicio":  118,
+                          "t_fin":  129,
+                          "duracion":  11,
+                          "seccion":  "Hazlo tuyo y compártelo",
+                          "titulo":  "Propiedades del proyecto",
+                          "recurso_real":  "Manual de eXeLearning (1).elpx :: content/resources/propiedades-proyecto-1.png"
+                      },
+                      {
+                          "id":  "13_facil",
+                          "t_inicio":  129,
+                          "t_fin":  144,
+                          "duracion":  15,
+                          "seccion":  "Fácil de usar",
+                          "titulo":  "Configuración visual sin programar",
+                          "recurso_real":  "Manual de eXeLearning (1).elpx :: content/resources/manual406-puzzle-opciones.jpg"
+                      },
+                      {
+                          "id":  "14_final",
+                          "t_inicio":  144,
+                          "t_fin":  164.29,
+                          "duracion":  20.29,
+                          "seccion":  "A crear",
+                          "titulo":  "El material lo haces tú",
+                          "recurso_real":  "Manual de eXeLearning (1).elpx :: content/resources/interfaz.png"
+                      },
+                      {
+                          "id":  "15_cierre",
+                          "t_inicio":  164.29,
+                          "t_fin":  168.29,
+                          "duracion":  4,
+                          "seccion":  "Cierre",
+                          "titulo":  "https://exelearning.net",
+                          "recurso_real":  "Tarjeta oficial con branding.json"
+                      }
+                  ]
+}
