@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Videotutoriales de eXeLearning 4</title>
+  <meta name="description" content="Galería pública de videotutoriales educativos en castellano sobre eXeLearning 4+, con subtítulos sincronizados y material basado en capturas reales.">
+  <meta property="og:title" content="Videotutoriales de eXeLearning 4">
+  <meta property="og:description" content="Aprende a usar eXeLearning 4+ con videotutoriales en castellano, subtítulos sincronizados y accesibles.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/logo_exe.png" type="image/png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-logo-wrap">
+          <img src="assets/logo_exe.png" alt="Logotipo de eXeLearning">
+        </span>
+        <div>
+          <h1 class="site-title">Videotutoriales de eXeLearning 4</h1>
+          <p class="site-subtitle">Material educativo abierto en castellano · Subtítulos sincronizados</p>
+        </div>
+      </div>
+      <nav class="header-nav" aria-label="Enlaces oficiales" style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+        <a href="editor.html">Editor de audio</a>
+        <a href="https://exelearning.net/ayuda/" target="_blank" rel="noopener noreferrer">Manual oficial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <div class="toolbar">
+      <div class="search-box">
+        <label for="search-input">Buscar por iDevice o tema</label>
+        <input id="search-input" type="search" placeholder="Ejemplo: rosco, puzzle, relaciona, crucigrama..." autocomplete="off">
+      </div>
+      <p id="search-status" aria-live="polite"></p>
+    </div>
+
+    <div class="notice" role="note">
+      <strong>Aviso:</strong> Material no oficial basado en eXeLearning (versión 4.0.6, INTEF). Narración original sin modificar y sin música de fondo en la primera entrega de prueba.
+    </div>
+
+    <section class="video-grid" aria-label="Catálogo de videotutoriales" style="margin-top:1.5rem;">
+      <article class="video-card" data-search="01 prueba inicial un mismo idevice muchas etapas rosco puzzle relaciona crucigrama cuestionario adaptativo texto compartir elpx">
+        <div class="video-player-wrap">
+          <video controls preload="metadata" poster="videos/01_prueba_inicial.jpg" aria-label="Vídeo 01: Un mismo iDevice, muchas etapas">
+            <source src="videos/01_prueba_inicial.mp4" type="video/mp4">
+            <track kind="subtitles" src="videos/01_prueba_inicial.vtt" srclang="es" label="Castellano" default>
+            Tu navegador no admite reproducción de vídeo HTML5.
+          </video>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge">Vídeo 01 · Prueba</span>
+            <span>02:48</span>
+          </div>
+          <h2 class="card-title">Un mismo iDevice, muchas etapas</h2>
+          <p class="card-desc">Cómo adaptar Rosco, Puzzle, Relaciona, Crucigrama, Cuestionario adaptativo y Texto a distintas etapas, áreas y niveles en eXeLearning 4.0.6.</p>
+          <div class="card-links">
+            <a href="videos/01_prueba_inicial.vtt" target="_blank" rel="noopener">Transcripción VTT</a>
+            <a href="videos/01_prueba_inicial.srt" target="_blank" rel="noopener">Subtítulos SRT</a>
+            <a href="videos/01_prueba_inicial.json" target="_blank" rel="noopener">Timeline JSON</a>
+          </div>
+        </div>
+      </article>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <p>No se encontraron videotutoriales para esa búsqueda.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Licencias:</strong> Vídeos y textos bajo <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC-BY-SA-4.0</a>. Código y scripts bajo licencia MIT.
+      </div>
+      <div>
+        <strong>Créditos:</strong> Logotipo oficial de <a href="https://exelearning.net/" target="_blank" rel="noopener noreferrer">eXeLearning</a>. Música de fondo: ninguna (solo narración original).
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
