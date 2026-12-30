@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editor multipista de audio · eXeLearning Videotutoriales</title>
+  <meta name="description" content="Edita la Pista 1 (narración) y la Pista 2 (música) por separado en el navegador: cortar, copiar, pegar, mover, ajustar volumen, fundidos y exportar en WAV.">
+  <link rel="icon" href="assets/logo_exe.png" type="image/png">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/editor.css">
+</head>
+<body>
+  <a class="skip-link" href="#editor-principal">Saltar al editor</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-logo-wrap">
+          <img src="assets/logo_exe.png" alt="Logotipo de eXeLearning">
+        </span>
+        <div>
+          <h1 class="site-title">Editor multipista de audio</h1>
+          <p class="site-subtitle">Arreglos manuales finales · Pista 1 y Pista 2 independientes (100 % local)</p>
+        </div>
+      </div>
+      <nav class="header-nav" aria-label="Navegación principal">
+        <a href="index.html">Volver a la galería</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="editor-principal" class="editor-main">
+    <!-- Barra de transporte y edición -->
+    <div class="editor-toolbar" role="toolbar" aria-label="Controles de reproducción y edición">
+      <div class="tool-group">
+        <button id="btn-play" class="btn btn-primary" type="button" title="Reproducir o pausar (Espacio)">Reproducir</button>
+        <button id="btn-stop" class="btn" type="button" title="Detener y volver al inicio">Detener</button>
+        <span id="time-readout" class="time-readout" aria-live="off">00:00.00 / 00:00.00</span>
+      </div>
+
+      <div class="tool-group">
+        <button id="btn-split" class="btn" type="button" title="Dividir el clip seleccionado en el cabezal (S)">Cortar / Dividir</button>
+        <button id="btn-copy" class="btn" type="button" title="Copiar clip seleccionado (Ctrl+C)">Copiar</button>
+        <button id="btn-paste" class="btn" type="button" title="Pegar en el cabezal (Ctrl+V)" disabled>Pegar</button>
+        <button id="btn-delete" class="btn btn-danger" type="button" title="Eliminar clip seleccionado (Supr)" disabled>Eliminar</button>
+      </div>
+
+      <div class="tool-group">
+        <button id="btn-undo" class="btn" type="button" title="Deshacer (Ctrl+Z)" disabled>Deshacer</button>
+        <button id="btn-redo" class="btn" type="button" title="Rehacer (Ctrl+Y)" disabled>Rehacer</button>
+        <label style="font-size:0.8rem;font-weight:600;margin-left:0.25rem;" for="zoom-range">Zoom</label>
+        <input id="zoom-range" type="range" min="4" max="120" value="14" style="width:110px;accent-color:#459fa9;">
+      </div>
+    </div>
+
+    <!-- Vista previa opcional del vídeo sincronizado -->
+    <div class="video-preview-bar">
+      <video id="ref-video" muted preload="metadata" poster="videos/01_prueba_inicial.jpg">
+        <source src="videos/01_prueba_inicial.mp4" type="video/mp4">
+      </video>
+      <div style="flex:1;min-width:240px;">
+        <p style="margin:0 0 0.45rem;font-weight:700;color:#22323d;">Sincronización con vídeo (opcional)</p>
+        <p style="margin:0 0 0.55rem;font-size:0.88rem;">El vídeo permanece en silencio para que escuches en vivo tus ediciones sobre la Pista 1 y la Pista 2. Puedes cargar otro MP4 si lo deseas.</p>
+        <div class="tool-group">
+          <label class="btn file-label">Cargar otro MP4<input id="input-video" type="file" accept="video/*"></label>
+          <label style="font-size:0.85rem;display:inline-flex;align-items:center;gap:0.35rem;cursor:pointer;">
+            <input id="chk-sync-video" type="checkbox" checked> Sincronizar vídeo con el cabezal
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Línea de tiempo de dos pistas independientes -->
+    <section class="timeline-card" aria-label="Línea de tiempo multipista">
+      <!-- Regla de tiempo -->
+      <div class="track-row">
+        <div class="track-header track-header-ruler">
+          Línea de tiempo (clic para mover el cabezal)
+        </div>
+        <div id="scroll-ruler" class="timeline-scroll">
+          <canvas id="canvas-ruler" class="ruler-canvas" height="30"></canvas>
+        </div>
+      </div>
+
+      <!-- Pista 1: Narración -->
+      <div class="track-row">
+        <div class="track-header">
+          <h2 class="track-title"><span class="track-dot dot-p1"></span>Pista 1 · Narración</h2>
+          <div class="track-controls">
+            <label class="btn file-label">Cargar audio<input id="input-p1" type="file" accept="audio/*"></label>
+            <button id="mute-p1" class="btn" type="button" aria-pressed="false">Silenciar</button>
+            <button id="solo-p1" class="btn" type="button" aria-pressed="false">Solo</button>
+          </div>
+          <div class="slider-row">
+            <label for="vol-p1">Vol.</label>
+            <input id="vol-p1" type="range" min="-24" max="12" step="0.5" value="0">
+            <span id="vol-p1-label">0.0 dB</span>
+          </div>
+        </div>
+        <div id="scroll-p1" class="timeline-scroll">
+          <canvas id="canvas-p1" class="track-canvas" height="122" aria-label="Forma de onda Pista 1 Narración"></canvas>
+        </div>
+      </div>
+
+      <!-- Pista 2: Música de fondo -->
+      <div class="track-row">
+        <div class="track-header">
+          <h2 class="track-title"><span class="track-dot dot-p2"></span>Pista 2 · Música</h2>
+          <div class="track-controls">
+            <label class="btn file-label">Cargar música<input id="input-p2" type="file" accept="audio/*"></label>
+            <button id="mute-p2" class="btn" type="button" aria-pressed="false">Silenciar</button>
+            <button id="solo-p2" class="btn" type="button" aria-pressed="false">Solo</button>
+          </div>
+          <div class="slider-row">
+            <label for="vol-p2">Vol.</label>
+            <input id="vol-p2" type="range" min="-36" max="6" step="0.5" value="-18">
+            <span id="vol-p2-label">-18.0 dB</span>
+          </div>
+        </div>
+        <div id="scroll-p2" class="timeline-scroll">
+          <canvas id="canvas-p2" class="track-canvas" height="122" aria-label="Forma de onda Pista 2 Música"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paneles de inspección de clip y exportación -->
+    <div class="inspector-grid">
+      <section class="panel" aria-label="Propiedades del clip seleccionado">
+        <h2>Clip seleccionado</h2>
+        <p id="clip-empty" style="margin:0;font-size:0.9rem;color:#54646c;">Carga un audio en la Pista 1 o Pista 2 y haz clic en un clip para moverlo, dividirlo, copiarlo, pegarlo o ajustar su volumen y fundidos.</p>
+        <div id="clip-props" hidden>
+          <p id="clip-name" style="margin:0 0 0.65rem;font-weight:700;font-size:0.9rem;color:#22323d;"></p>
+          <div class="field-grid">
+            <div class="field">
+              <label for="clip-start">Inicio en timeline (s)</label>
+              <input id="clip-start" type="number" step="0.05" min="0">
+            </div>
+            <div class="field">
+              <label for="clip-gain">Volumen del clip (dB)</label>
+              <input id="clip-gain" type="number" step="0.5" min="-36" max="18">
+            </div>
+            <div class="field">
+              <label for="clip-fadein">Fundido entrada (s)</label>
+              <input id="clip-fadein" type="number" step="0.1" min="0" max="15">
+            </div>
+            <div class="field">
+              <label for="clip-fadeout">Fundido salida (s)</label>
+              <input id="clip-fadeout" type="number" step="0.1" min="0" max="15">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Opciones de mezcla y exportación">
+        <h2>Exportación (WAV 48 kHz estéreo, sin pérdida)</h2>
+        <div style="margin-bottom:0.75rem;font-size:0.88rem;">
+          <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;margin-bottom:0.45rem;">
+            <input id="chk-ducking" type="checkbox" checked>
+            Activar ducking automático en Pista 2 cuando suena la Pista 1
+          </label>
+          <div class="slider-row">
+            <label for="duck-db">Atenuación extra:</label>
+            <input id="duck-db" type="range" min="-28" max="-4" step="1" value="-12">
+            <span id="duck-db-label">-12 dB</span>
+          </div>
+        </div>
+        <div class="tool-group">
+          <button id="exp-mix" class="btn btn-accent" type="button">Exportar mezcla</button>
+          <button id="exp-p1" class="btn" type="button">Exportar Pista 1</button>
+          <button id="exp-p2" class="btn" type="button">Exportar Pista 2</button>
+        </div>
+        <div class="tool-group" style="margin-top:0.6rem;">
+          <button id="btn-save-proj" class="btn" type="button">Guardar proyecto (.json)</button>
+          <label class="btn file-label">Cargar proyecto (.json)<input id="input-proj" type="file" accept=".json,application/json"></label>
+        </div>
+      </section>
+    </div>
+
+    <div class="status-bar" role="status" aria-live="polite">
+      <span id="status-msg">Listo. Todo el procesamiento se realiza en tu navegador; tus audios no se suben a ningún servidor.</span>
+      <span>Atajos: <span class="kbd">Espacio</span> Reproducir · <span class="kbd">S</span> Cortar · <span class="kbd">Ctrl+C</span>/<span class="kbd">V</span> · <span class="kbd">Supr</span> · <span class="kbd">Ctrl+Z</span></span>
+    </div>
+  </main>
+
+  <script src="assets/editor.js"></script>
+</body>
+</html>
